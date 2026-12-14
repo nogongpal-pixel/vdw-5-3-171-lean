@@ -6,15 +6,18 @@ This source snapshot invites independent review. The upper bound and the exact t
 
 ## Kernel verification in progress
 
-The [SAT supplement](supplement/sat-split/README.md) proves in Lean that a
-729th qualifying mask exists if and only if a specific Boolean formula is
-satisfiable. [The equivalence](supplement/sat-split/BridgeExact.lean) and
-[the partial exclusions](supplement/sat-split/Eliminate.lean) use only
-standard axioms. **Global unsatisfiability remains open on this path.**
-The supplement does not discharge the 512 native decisions in the main proof.
+The [SAT supplement](supplement/sat-split/README.md) proves in Lean that
+a 729th qualifying mask exists if and only if a specific Boolean formula
+is satisfiable. A [kernel-checked exclusion](supplement/sat-split/AllZones.lean)
+covers all 728 catalog entries. An unlisted qualifying mask must omit at
+least two sites from **each** listed mask. It may contain additional sites.
+[The reduced formula](supplement/sat-split/Reduction.lean) still requires
+a proof of unsatisfiability. **The global question remains open on this
+path.** These results use only standard Lean axioms. The main proof still
+relies on 512 native decisions.
 
-Run `python -I -B -X utf8 supplement/sat-split/replay.py /path/to/lean`
-with the pinned Lean executable for a separate, single-worker source replay.
+Run `python -I -B -X utf8 supplement/sat-split/replay.py /path/to/lean --fresh`
+with the pinned Lean executable for a single-worker rebuild and kernel replay.
 The fast checks below cover the original 60 inputs. The supplement has
 [its own source hashes and partial results](supplement/sat-split/progress.json).
 

@@ -1,4 +1,4 @@
-import Bridge
+import LocalSAT
 
 open W53Bridge MathProof.W53 Std.Sat
 
@@ -19,6 +19,10 @@ def emit (path : System.FilePath) (q : CNF Nat) : IO Unit := do
   IO.println s!"{path}  variables {biggest}, clauses {q.clauses.size}"
 
 def main (args : List String) : IO Unit := do
-  let [path] := args | throw (IO.userError "supply an output path")
+  let [kind,path] := args | throw (IO.userError "supply a formula name and a new output path")
   if ← System.FilePath.pathExists path then throw (IO.userError "file already exists")
-  emit path query
+  match kind with
+  | "base" => emit path query
+  | "cuts" => emit path K53.reinforced
+  | "exchange" => emit path K53.optimized
+  | _ => throw (IO.userError "choose base, cuts, or exchange")
